@@ -1,0 +1,25 @@
+{
+  "timeout_seconds": 3,
+  "slow_threshold_ms": 500,
+  "retention_rows": 10000,
+  "targets": [
+    {
+      "id": "demo-fast",
+      "name": "Local fast endpoint",
+      "url": "http://127.0.0.1:5000/demo/fast",
+      "expected_status": 200
+    },
+    {
+      "id": "demo-failure",
+      "name": "Local expected failure",
+      "url": "http://127.0.0.1:5000/demo/failure",
+      "expected_status": 200
+    },
+    {
+      "id": "demo-slow",
+      "name": "Local slow endpoint",
+      "url": "http://127.0.0.1:5000/demo/slow",
+      "expected_status": 200
+    }
+  ]
+}
