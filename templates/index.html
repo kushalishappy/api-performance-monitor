@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="monitor-token" content="{{ token }}"><title>API Performance Monitor</title><link rel="stylesheet" href="/static/style.css"><script src="/static/dashboard.js" defer></script></head>
+<body><main><header><p class="eyebrow">PYTHON · FLASK · SQLITE</p><h1>API Performance Monitor</h1><p>Check trusted endpoints. Spot slow responses and failures.</p></header>
+<section class="toolbar"><button id="check-all">Check all targets</button><button id="refresh">Refresh view</button><a href="/export.csv">Export CSV</a><span id="message" role="status">Loading saved metrics…</span></section>
+<p class="note">No automatic requests to targets. Checks run only when you click or start the CLI scheduler. Times measure response headers, not full body downloads.</p>
+<section id="cards" class="cards" aria-label="Target summaries"></section>
+<section class="panel"><h2>Response-time history</h2><label for="target">Chart target </label><select id="target"></select><p>Latest 200 stored checks across all targets; failed requests are marked in red.</p><canvas id="chart" width="1000" height="300" role="img" aria-label="Response time in milliseconds; equivalent data in table below"></canvas><p id="chart-caption"></p></section>
+<section class="panel"><h2>Status history</h2><p>Newest first. Summary cards use all retained rows, not just this table.</p><div class="table-scroll"><table><thead><tr><th>UTC time</th><th>Target</th><th>HTTP</th><th>Time (ms)</th><th>Result</th><th>Details</th></tr></thead><tbody id="history"></tbody></table></div></section>
+<footer>Local learning project · Data stays in monitor.sqlite3 · Stop the server with Ctrl+C.</footer></main></body></html>
